@@ -247,22 +247,62 @@ pipeline {
 - Image registry: use authenticated pushes and consider private repos.
 - Kubernetes: use least-privilege RBAC for the Jenkins deployer service account (only allow create/update on Deployments/Services in specific namespace).
 - Helm: do not store plaintext secrets in `values.yaml`. Use sealed-secrets or external secret stores as next-step enhancements.
-
+ 
 ---
 
-## 7) Troubleshooting (common issues & quick fixes)
-- **ImagePullBackOff**: confirm image name/tag and registry auth.
-- **Helm error: unauthorized / forbidden**: check kubeconfig, cluster context, and RBAC.
-- **Values not applied**: verify you used `-f values.yaml` or `--set` flags; also `helm template` to inspect rendered manifests.
-- **Jenkins pipeline failing at docker build**: ensure Docker daemon is accessible to Jenkins agent or use container build agents.
+### Key Steps Taken
 
----
+![proj dir](image.png)
 
-## 8) Next Steps & Extensions (optional advanced topics)
-- Use GitOps (Argo CD) to observe Helm chart artifacts and automate syncs.
-- Use HashiCorp Vault or Jenkins Secrets Manager for secret injection.
-- Use Helm charts with dependencies (umbrella charts) and ChartMuseum or OCI-based Helm registries.
-- Add automated tests in pipeline (unit tests, container scanning, policy checks with Open Policy Agent).
+![kubectl version](image-1.png)
+
+![start minikube](image-2.png)
+
+![helm Repo](image-3.png)
+
+![helm installation](image-4.png)
+
+![github user config](image-5.png)
+
+![kubectl context](image-6.png)
+
+![kubernetes in jenkins](image-7.png)
+
+![minikube inspection](image-8.png)
+
+![helm create webapp](image-9.png)
+
+![kubectl svc](image-10.png)
+
+![github repo](image-11.png)
+
+![driver restart](image-12.png)
+
+![Jenkins Pipeline](image-13.png)
+
+![Pipeline config](image-14.png)
+
+![trigger](image-15.png)
+
+![Pipeline script](image-16.png)
+
+![build success](image-17.png)
+
+![kubectl get nodes](image-18.png)
+
+![success](image-19.png)
+
+![jenkins dashboard](image-20.png)
+
+![kubectl pod info](image-21.png)
+
+![helm status](image-22.png)
+
+![deployed](image-23.png)
+
+![Port forward](image-24.png)
+
+
 
 ---
 
@@ -299,13 +339,7 @@ helm rollback my-webapp 1 -n dev
 ---
 
 ## Final Notes
-This README is designed to be beginner-friendly and to guide you through a minimal, practical CI/CD pipeline focused on Helm. If you want, I can now:
-- generate the actual `Jenkinsfile`, `helm` chart templates, and `k8s-rbac.yaml` files for you,
-- create a demo repository layout with those files,
-- or produce step-by-step shell scripts to bootstrap the whole environment.
-
-Tell me which of the above you'd like next, and I will create the files for you.
-
+This README is designed to be beginner-friendly and to guide you through a minimal, practical CI/CD pipeline focused on Helm.
 ---
 
 *End of README*
